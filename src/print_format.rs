@@ -1,6 +1,6 @@
 use anyhow::Context;
 use anyhow::Result;
-use chrono::DateTime;
+use jiff::Timestamp;
 use colored::*;
 
 const DATE_FORMAT: &str = "%Y-%m-%d %H:%M:%S UTC";
@@ -10,14 +10,12 @@ pub fn opt(opt: &Option<String>) -> &str {
 }
 
 pub fn date(timestamp: i64) -> Result<String> {
-	let dt = DateTime::from_timestamp(timestamp, 0)
+	let ts = Timestamp::from_second(timestamp)
 		.with_context(|| format!(
 			"Cannot convert timestamp {} to date/time",
 			timestamp
-		))?
-		.format(DATE_FORMAT)
-		.to_string();
-	return Ok(dt);
+		))?;
+	return Ok(ts.strftime(DATE_FORMAT).to_string());
 }
 
 pub fn print_indent<'a>(

@@ -26,7 +26,7 @@ libseccomp = "0.4.0"
 
 [dependencies]
 anyhow = { version = "1.0.105",   default-features = false, features = ["std", "backtrace"] }
-chrono = { version = "0.4.45",    default-features = false, features = ["std", "clock"] }
+jiff = { version = "1.0.3",       default-features = false, features = ["std"] }
 colored = "3.1.1"
 directories = "6.0.0"
 env_logger = "0.11.12"

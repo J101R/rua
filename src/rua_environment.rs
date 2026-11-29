@@ -1,7 +1,7 @@
 use crate::cli_args;
 use crate::cli_args::CLIColorType;
 use crate::cli_args::CliArgs;
-use chrono::Utc;
+use jiff::Timestamp;
 use env_logger::Env;
 use log::debug;
 use std::env;
@@ -20,7 +20,7 @@ pub fn prepare_environment(config: &CliArgs) {
 			writeln!(
 				buf,
 				"{} [{}] - {}",
-				Utc::now().format("%Y-%m-%d %H:%M:%S"),
+				Timestamp::now().strftime("%Y-%m-%d %H:%M:%S"),
 				record.level(),
 				record.args()
 			)
