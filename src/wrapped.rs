@@ -53,7 +53,8 @@ pub fn check_bubblewrap_runnable() {
 /// Creates a new command jail in bubblewrap,
 /// suitable for makepkg build and with no internet restrictions.
 fn jail_for_makepkg(rua_paths: &RuaPaths, cur_dir: &str, makepkg_dir: &str) -> Command {
-	let mut command = Command::new(&rua_paths.wrapper_bwrap_script);
+	let mut command = Command::new("bash");
+	command.arg(&rua_paths.wrapper_bwrap_script);
 	command.current_dir(cur_dir);
 	command.env("PKGDEST", makepkg_dir);
 	command.env("SRCDEST", makepkg_dir);

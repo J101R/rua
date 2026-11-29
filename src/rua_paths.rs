@@ -126,7 +126,8 @@ impl RuaPaths {
 fn perform_makepkg_checks_and_return_pkgext(makepkg_config_loader_path: &Path) -> Result<String> {
 	let mut pkgext = None;
 
-	let config = Command::new(makepkg_config_loader_path)
+	let config = Command::new("bash")
+		.arg(makepkg_config_loader_path)
 		.output()
 		.context("Internal error: failed to run makepkg config loader")?
 		.stdout;

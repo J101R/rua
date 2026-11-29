@@ -85,7 +85,8 @@ fn silently_run_panic_if_error(args: &[&str], dir: &Path, rua_paths: &RuaPaths) 
 }
 
 fn git(dir: &Path, rua_paths: &RuaPaths) -> Command {
-	let mut command = Command::new(&rua_paths.wrapper_bwrap_script);
+	let mut command = Command::new("bash");
+	command.arg(&rua_paths.wrapper_bwrap_script);
 	command.arg("--bind");
 	command.arg(dir);
 	command.arg(dir);
